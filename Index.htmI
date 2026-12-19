@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d19">
+<title>یلدانه | یک دقیقه بیشتر برای دوستت داشتن</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+:root{
+ --gold:#f6d49a;
+ --rose:#ff7891;
+ --white:#fff8ef;
+}
+body{
+ min-height:100vh;
+ min-height:100dvh;
+ background:#080c17;
+ color:var(--white);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ overflow-x:hidden;
+}
+button,input,textarea{
+ font:inherit;
+}
+button{
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+}
+button:focus-visible{
+ outline:2px solid var(--gold);
+ outline-offset:5px;
+}
+.background{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ z-index:-3;
+ background:
+ radial-gradient(ellipse at 15% 85%,#411022 0%,transparent 55%),
+ radial-gradient(ellipse at 90% 15%,#10332e 0%,transparent 52%),
+ linear-gradient(145deg,#080a17,#120c1c 60%,#070e17);
+}
+.orb{
+ position:absolute;
+ border-radius:50%;
+ filter:blur(85px);
+ opacity:.48;
+ animation:drift 14s ease-in-out infinite alternate;
+}
+.orb.one{
+ width:400px;height:400px;
+ background:#bd123e;
+ bottom:-100px;left:-120px;
+}
+.orb.two{
+ width:370px;height:370px;
+ background:#00876b;
+ right:-130px;top:100px;
+ animation-delay:-6s;
+}
+.orb.three{
+ width:230px;height:230px;
+ background:#81334d;
+ left:42%;top:38%;
+ animation-delay:-3s;
+}
+@keyframes drift{
+ to{transform:translate(40px,-55px) scale(1.18)}
+}
+#sky{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ pointer-events:none;
+ width:100%;height:100%;
+}
+.glass{
+ position:relative;
+ background:
+ linear-gradient(135deg,
+ rgba(255,255,255,.13),
+ rgba(255,255,255,.035) 45%,
+ rgba(255,255,255,.075));
+ backdrop-filter:blur(24px) saturate(155%);
+ -webkit-backdrop-filter:blur(24px) saturate(155%);
+ border:1px solid rgba(255,255,255,.19);
+ box-shadow:
+ inset 0 1px 1px #ffffff50,
+ inset 0 -1px 1px #ffffff13,
+ 0 20px 75px #00000035;
+}
+.glass:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ pointer-events:none;
+ background:radial-gradient(
+  350px circle at var(--mx,10%) var(--my,0%),
+  #ffffff16,transparent 70%);
+}
+header{
+ width:min(1080px,90%);
+ margin:24px auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.logo{
+ font-size:27px;
+ font-weight:900;
+ color:var(--gold);
+}
+.logo span{
+ color:#ff6683;
+}
+.music{
+ border-radius:50px;
+ padding:10px 17px;
+ color:white;
+ display:flex;
+ gap:9px;
+ align-items:center;
+ font-size:12px;
+}
+.equalizer{
+ display:flex;
+ gap:3px;
+ align-items:center;
+ height:17px;
+}
+.equalizer i{
+ width:3px;
+ height:6px;
+ background:var(--gold);
+ border-radius:10px;
+}
+.playing i{
+ animation:bars .65s infinite alternate;
+}
+.playing i:nth-child(2){animation-delay:-.3s}
+.playing i:nth-child(3){animation-delay:-.5s}
+.playing i:nth-child(4){animation-delay:-.2s}
+@keyframes bars{to{height:17px}}
+
+main{
+ width:min(650px,91%);
+ margin:0 auto;
+ text-align:center;
+ padding:8px 0 32px;
+}
+.moon-wrap{
+ width:125px;
+ height:125px;
+ position:relative;
+ margin:5px auto 14px;
+ display:grid;
+ place-items:center;
+ animation:float 6s ease-in-out infinite;
+}
+.moon{
+ width:86px;
+ height:86px;
+ border-radius:50%;
+ background:
+ radial-gradient(circle at 34% 30%,
+ #fffef0,#ffe9bb 58%,#e6b66d);
+ box-shadow:
+ 0 0 25px #ffdf9255,
+ 0 0 75px #ffdd7960,
+ 0 0 130px #ffcb5535;
+}
+.moon-wrap:before,
+.moon-wrap:after{
+ position:absolute;
+ content:"✦";
+ color:var(--gold);
+ font-size:23px;
+ animation:blink 2.5s infinite alternate;
+}
+.moon-wrap:before{top:4px;left:2px}
+.moon-wrap:after{bottom:7px;right:0;animation-delay:-1.5s}
+@keyframes blink{
+ from{opacity:.3;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.15)}
+}
+@keyframes float{
+ 50%{transform:translateY(-9px)}
+}
+.eyebrow{
+ color:var(--gold);
+ font-size:13px;
+ margin-bottom:8px;
+}
+h1{
+ font-size:clamp(37px,7vw,58px);
+ font-weight:900;
+ line-height:1.6;
+ background:linear-gradient(115deg,#fff4d9,#ffccd3,#ff6686);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 5px 20px #ff20452b);
+}
+.subtitle{
+ color:#dacbd4;
+ font-size:14px;
+ margin:0 0 26px;
+}
+.letter{
+ border-radius:35px;
+ padding:30px clamp(19px,5vw,45px) 34px;
+ overflow:hidden;
+ animation:appear 1s ease both;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(22px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.letter:after{
+ content:"";
+ position:absolute;
+ left:10%;right:10%;top:0;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#ffffffbb,transparent);
+}
+.fruit{
+ width:150px;
+ display:block;
+ margin:0 auto 8px;
+ filter:drop-shadow(0 10px 18px #ff174433);
+}
+.badge{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:6px 16px;
+ border-radius:40px;
+ background:#ff819412;
+ border:1px solid #ff99ab27;
+ color:#ffb0be;
+ font-size:12px;
+}
+h2{
+ font-size:clamp(23px,5vw,31px);
+ color:var(--gold);
+ margin:20px 0 12px;
+ font-weight:800;
+ overflow-wrap:anywhere;
+}
+.divider{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:13px;
+ color:#eabf83;
+ margin:9px auto 19px;
+}
+.divider:before,.divider:after{
+ content:"";
+ width:70px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#eac18b77,transparent);
+}
+#message{
+ font-size:clamp(15px,3.7vw,18px);
+ line-height:2.45;
+ color:#f9edf0;
+ font-weight:400;
+ min-height:160px;
+ white-space:pre-line;
+ overflow-wrap:anywhere;
+}
+#message p{
+ margin:0 0 15px;
+ opacity:0;
+ animation:reveal 1.2s ease forwards;
+}
+@keyframes reveal{
+ from{opacity:0;transform:translateY(10px);filter:blur(5px)}
+ to{opacity:1;transform:none;filter:blur(0)}
+}
+.ending{
+ color:#ff9aae;
+ font-weight:800;
+ font-size:20px;
+ margin-top:17px;
+}
+.signature{
+ color:var(--gold);
+ font-size:14px;
+ margin-top:14px;
+ overflow-wrap:anywhere;
+}
+.heart{
+ display:inline-block;
+ color:#ff496b;
+ animation:heart 1.6s infinite;
+}
+@keyframes heart{
+ 0%,100%{transform:scale(1)}
+ 20%{transform:scale(1.25)}
+ 40%{transform:scale(1)}
+ 60%{transform:scale(1.15)}
+}
+.actions{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ margin:23px auto;
+ flex-wrap:wrap;
+}
+.btn{
+ padding:14px 24px;
+ border-radius:20px;
+ color:white;
+ font-size:14px;
+ font-weight:600;
+ position:relative;
+ transition:transform .25s,box-shadow .25s;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.96)}
+.primary{
+ background:linear-gradient(125deg,#d91e46,#ae1539);
+ border:1px solid #ff8da966;
+ box-shadow:inset 0 1px #ffffff42,0 8px 30px #ee12383a;
+ overflow:hidden;
+}
+.primary:after{
+ content:"";
+ position:absolute;
+ top:-50%;left:-60%;
+ height:200%;width:30%;
+ background:linear-gradient(90deg,transparent,#ffffff28,transparent);
+ transform:rotate(25deg);
+ animation:shine 5s infinite;
+}
+@keyframes shine{
+ 0%,55%{left:-60%}
+ 100%{left:140%}
+}
+.quote{
+ color:#d9c5ba;
+ font-size:13px;
+ line-height:2.1;
+ margin:27px auto;
+ opacity:.85;
+}
+footer{
+ color:#b59eac;
+ font-size:12px;
+ text-align:center;
+ padding:0 15px 30px;
+}
+dialog{
+ background:transparent;
+ border:0;
+ color:white;
+ width:min(470px,93%);
+ margin:auto;
+ max-height:90dvh;
+ border-radius:30px;
+ overflow:auto;
+}
+dialog::backdrop{
+ background:#020711b0;
+ backdrop-filter:blur(9px);
+}
+.form{
+ border-radius:30px;
+ background-color:#161323ee;
+ padding:25px;
+ text-align:right;
+}
+.form h3{
+ font-size:22px;
+ color:var(--gold);
+ margin-bottom:8px;
+}
+.form p{
+ font-size:13px;
+ color:#cbbcc9;
+ line-height:2;
+ margin:8px 0 18px;
+}
+.form label{
+ font-size:13px;
+ display:block;
+ margin:12px 0 6px;
+ color:#f2dbe5;
+}
+input,textarea,select{
+ width:100%;
+ background:#ffffff09;
+ border:1px solid #ffffff24;
+ padding:13px;
+ color:white;
+ border-radius:15px;
+ outline:none;
+ font:inherit;
+ font-size:14px;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:#e9bd86;
+}
+select option{background:#21182b}
+textarea{
+ resize:vertical;
+ min-height:100px;
+}
+input::placeholder,textarea::placeholder{
+ color:#a294a5;
+}
+.close{
+ position:absolute;
+ left:18px;top:18px;
+ height:32px;width:32px;
+ border:1px solid #ffffff20;
+ background:#ffffff0b;
+ border-radius:50%;
+ color:white;
+}
+.full{
+ width:100%;
+ margin-top:17px;
+}
+#result{
+ display:none;
+ margin-top:12px;
+}
+#link{
+ direction:ltr;
+ text-align:left;
+ font-size:12px;
+}
+#toast{
+ position:fixed;
+ z-index:20;
+ bottom:26px;
+ left:50%;
+ transform:translate(-50%,35px);
+ background:#13362fde;
+ color:#c9ffdd;
+ border:1px solid #8fffbf44;
+ border-radius:18px;
+ padding:13px 23px;
+ opacity:0;
+ transition:.3s;
+ pointer-events:none;
+ width:max-content;
+ max-width:92%;
+ text-align:center;
+ font-size:14px;
+}
+#toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+#status{
+ font-size:13px;
+ color:#a8f4c1;
+ text-align:center;
+ margin-top:10px;
+}
+@media(max-width:500px){
+ header{margin:17px auto}
+ .logo{font-size:23px}
+ .moon-wrap{height:105px;width:105px}
+ .moon{height:73px;width:73px}
+ .letter{border-radius:27px}
+ .actions{gap:9px}
+ .btn{font-size:13px;padding:13px 16px}
+ .fruit{width:130px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+ animation:none!important;
+ transition:none!important;
+ }
+ #message p{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+ <div class="orb one"></div>
+ <div class="orb two"></div>
+ <div class="orb three"></div>
+</div>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header>
+ <div class="logo">یلدا<span>نه.</span></div>
+
+ <button class="music glass" id="music">
+  <span class="equalizer">
+   <i></i><i></i><i></i><i></i>
+  </span>
+  <span id="musicText">موسیقی</span>
+ </button>
+</header>
+
+<main>
+
+ <div class="moon-wrap">
+  <div class="moon"></div>
+ </div>
+
+ <div class="eyebrow">✦ &nbsp; بلندترین شب سال &nbsp; ✦</div>
+ <h1>شب یلدات مبارک</h1>
+ <div class="subtitle">یک دقیقه بیشتر برای دوستت داشتن...</div>
+
+ <section class="letter glass">
+
+  <!-- تصویر اختصاصی انار -->
+  <svg class="fruit" viewBox="0 0 210 150"
+       xmlns="http://www.w3.org/2000/svg" aria-label="انار">
+
+   <defs>
+    <radialGradient id="red" cx="30%" cy="25%" r="80%">
+     <stop offset="0%" stop-color="#ff8490"/>
+     <stop offset="35%" stop-color="#ed3051"/>
+     <stop offset="100%" stop-color="#870b32"/>
+    </radialGradient>
+    <radialGradient id="seed">
+     <stop offset="0%" stop-color="#ff8c9e"/>
+     <stop offset="60%" stop-color="#e51543"/>
+     <stop offset="100%" stop-color="#94002b"/>
+    </radialGradient>
+    <linearGradient id="leaf" x2="1" y2="1">
+     <stop stop-color="#8fcf86"/>
+     <stop offset="1" stop-color="#126149"/>
+    </linearGradient>
+   </defs>
+
+   <ellipse cx="106" cy="135" rx="83" ry="9"
+            fill="#080512" opacity=".35"/>
+
+   <path d="M86 40 Q45 0 15 23 Q40 52 86 40"
+         fill="url(#leaf)"/>
+   <path d="M81 38 Q54 24 20 24"
+         stroke="#9dde94" stroke-width="1.5"
+         fill="none"/>
+
+   <path d="M98 39 Q122 1 158 12 Q140 43 98 39"
+         fill="url(#leaf)"/>
+
+   <path d="M64 44 L55 18 L71 28 L80 10
+            L89 28 L105 19 L96 44 Z"
+         fill="#b51f3c"/>
+
+   <path d="M80 32
+            C15 23 5 106 48 126
+            Q80 145 113 126
+            C154 106 146 23 80 32Z"
+         fill="url(#red)"/>
+
+   <ellipse cx="48" cy="60" rx="11" ry="21"
+            fill="white" opacity=".19"
+            transform="rotate(35 48 60)"/>
+
+   <circle cx="139" cy="91" r="46" fill="#b41038"/>
+   <circle cx="139" cy="91" r="41" fill="#ffe6c6"/>
+   <g id="seeds"></g>
+
+   <path d="M139 53 Q133 77 139 91
+            Q157 87 177 92
+            M139 91 Q123 90 101 98
+            M139 91 L145 130"
+         fill="none" stroke="#ffebd2"
+         stroke-width="4" stroke-linecap="round"/>
+
+   <ellipse cx="183" cy="131" rx="6" ry="8"
+         fill="url(#seed)" transform="rotate(40 183 131)"/>
+   <ellipse cx="198" cy="125" rx="5" ry="7"
+         fill="url(#seed)" transform="rotate(-35 198 125)"/>
+  </svg>
+
+  <span class="badge">💌 نامه‌ای برای تو</span>
+
+  <h2 id="recipient">برای تو، که عزیزی...</h2>
+
+  <div class="divider">✦</div>
+
+  <div id="message"></div>
+
+  <div class="ending">
+   یلدات مبارک <span class="heart">♥</span>
+  </div>
+
+  <div class="signature" id="signature"></div>
+
+ </section>
+
+ <div class="actions">
+  <button class="btn primary" id="make">
+   💌 ساخت تبریک اختصاصی
+  </button>
+  <button class="btn glass" id="share">
+   ↗ اشتراک‌گذاری
+  </button>
+ </div>
+
+ <div class="quote">
+  «تاریک‌ترین شب‌ها هم<br>
+  بالاخره به روشنایی صبح می‌رسند.»
+ </div>
+
+</main>
+
+<footer>
+ ساخته شده با <span class="heart">♥</span>
+ برای لبخند تو
+</footer>
+
+<dialog id="modal">
+ <form class="glass form" id="form">
+
+  <button class="close" type="button" id="close"
+          aria-label="بستن">✕</button>
+
+  <h3>یک نفر، یک یلدا ❤️</h3>
+  <p>
+   برای کسی که دوستش داری یک نامه‌ی یلدایی بساز
+   و لینک مخصوص خودش رو براش بفرست.
+  </p>
+
+  <label for="name">اسم مخاطب</label>
+  <input id="name" maxlength="40"
+         placeholder="مثلاً نازنین" required>
+
+  <label for="sender">اسم خودت</label>
+  <input id="sender" maxlength="40"
+         placeholder="مثلاً امیر">
+
+  <label for="type">نوع پیام</label>
+  <select id="type">
+   <option value="love">❤️ عاشقانه</option>
+   <option value="friend">🤝 دوستانه</option>
+   <option value="family">🏡 خانوادگی</option>
+   <option value="special">✨ احساسی و خاص</option>
+  </select>
+
+  <label for="custom">متن دلخواه (اختیاری)</label>
+  <textarea id="custom" maxlength="800"
+   placeholder="اگه خالی بذاری، خودم یه پیام قشنگ انتخاب می‌کنم..."></textarea>
+
+  <button class="btn primary full" type="submit">
+   ساخت لینک جادویی ✨
+  </button>
+
+  <div id="result">
+   <input readonly id="link">
+   <button type="button" id="copyLink"
+           class="btn glass full">
+    📋 کپی لینک
+   </button>
+   <button type="button" id="preview"
+           class="btn glass full">
+    👀 مشاهده پیش‌نمایش
+   </button>
+   <div id="status" role="status"></div>
+  </div>
+ </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* دانه‌های انار */
+
+const ns = "http://www.w3.org/2000/svg";
+
+for(let i=0;i<42;i++){
+ const angle=i*2.39996;
+ const r=5.35*Math.sqrt(i);
+ const x=139+Math.cos(angle)*r;
+ const y=91+Math.sin(angle)*r;
+
+ const seed=document.createElementNS(ns,"ellipse");
+ seed.setAttribute("cx",x);
+ seed.setAttribute("cy",y);
+ seed.setAttribute("rx","4.3");
+ seed.setAttribute("ry","5.4");
+ seed.setAttribute("fill","url(#seed)");
+ seed.setAttribute("transform",
+  `rotate(${angle*57.3} ${x} ${y})`);
+
+ $("seeds").appendChild(seed);
+}
+
+/* مجموعه پیام‌های اختصاصی */
+
+const messages={
+
+ love:[
+ `امشب، طولانی‌ترین شب سال است؛
+ اما اگر قرار باشد به تو فکر کنم،
+ حتی هزار یلدا هم برایم کوتاه است...
+
+ چه خوب که جهان، میان این همه آدم،
+ یک روز تو را سر راه من گذاشت؛
+ تا بفهمم بعضی آدم‌ها خودشان یک دنیا روشنایی‌اند.
+
+ آرزو می‌کنم تمام زمستانت گرم باشد،
+ دلت آرام باشد و هیچ‌وقت هیچ غمی
+ راه خانه‌ی کوچک قلبت را پیدا نکند.
+
+ دوستت دارم؛
+ به اندازه‌ی تمام ستاره‌هایی که امشب
+ برای دیدن لبخندت بیدار مانده‌اند.`,
+
+ `می‌گویند یلدا بلندترین شب سال است؛
+ من اما فکر می‌کنم
+ بلندترین شب، شبی‌ست که تو را کم دارم.
+
+ امشب اگر قرار باشد فقط یک آرزو کنم،
+ از خدا می‌خواهم آن‌قدر خوشبخت باشی
+ که هر بار به گذشته نگاه می‌کنی،
+ دلت بخواهد دوباره زندگی کنی.
+
+ تو همان اتفاق قشنگی هستی
+ که حتی فکر کردن به آن،
+ سردترین شب‌های دنیا را گرم می‌کند.`,
+
+ `اگر تمام دانه‌های انار امشب آرزو بودند،
+ یکی‌یکی آن‌ها را برای تو کنار می‌گذاشتم.
+
+ یکی برای خنده‌هایت،
+ یکی برای آرامش قلبت،
+ یکی برای رویاهای قشنگت
+ و باقی‌شان برای تمام روزهایی
+ که دلم می‌خواهد کنارت باشم.
+
+ کاش زندگی همیشه با تو همان‌قدر مهربان باشد
+ که حضورت با قلب من مهربانی کرده است.`,
+
+ `امشب زمین کمی آهسته‌تر می‌چرخد،
+ انگار او هم می‌داند
+ بعضی لحظه‌ها ارزش طولانی‌تر شدن دارند.
+
+ برای من، تمام لحظه‌هایی که تو در آن‌ها هستی
+ از همین جنس‌اند؛
+ از جنس خاطره‌هایی که آدم دلش می‌خواهد
+ هیچ‌وقت تمام نشوند.
+
+ ممنونم که هستی،
+ که با بودنت به ساده‌ترین روزهای من
+ معنای تازه‌ای بخشیده‌ای.`
+ ],
+
+ friend:[
+ `رفیق خوبم،
+ بعضی آدم‌ها شبیه چای داغ وسط زمستان‌اند؛
+ بی‌ادعا، گرم و همیشه به‌موقع.
+
+ تو برای من یکی از همان آدم‌هایی.
+
+ امشب برایت آرزو می‌کنم
+ به هر چیزی که در سکوت برایش جنگیده‌ای برسی،
+ آن‌قدر بخندی که غصه‌ها راهشان را گم کنند
+ و هیچ‌وقت برای ادامه دادن تنها نمانی.
+
+ به سلامتی رفاقتی که
+ از بلندترین شب سال هم طولانی‌تر باشد!`,
+
+ `چه خوب است که بین این همه آدم،
+ کسی هست که بتوانی کنارش
+ بدون هیچ توضیحی خودت باشی.
+
+ امشب می‌خواهم به بهانه‌ی یلدا بگویم
+ چقدر خوشحالم که رفیقی مثل تو دارم.
+
+ امیدوارم زمستان امسالت شروع
+ قشنگ‌ترین فصل زندگی‌ات باشد؛
+ پر از خبرهای خوب، آدم‌های واقعی
+ و خنده‌هایی که از ته دل می‌آیند.`,
+
+ `برای تو که بودنِ ساده‌ات
+ خیلی از روزهای سخت را آسان‌تر کرده،
+ امشب بهترین اتفاق‌های دنیا را آرزو می‌کنم.
+
+ کاش هر بار که زندگی سخت گرفت،
+ یک دلیل تازه برای لبخند زدن پیدا کنی.
+
+ رفیق جان،
+ امیدوارم همیشه دلت گرم،
+ جیبت پر، تنت سالم
+ و مسیر آرزوهایت روشن باشد.`
+ ],
+
+ family:[
+ `امشب بیشتر از همیشه می‌فهمم
+ خوشبختی گاهی چقدر ساده است؛
+ یک خانه، چند لبخند،
+ یک ظرف انار و حضور عزیزانی مثل تو.
+
+ از خدا می‌خواهم سایه‌ی مهربانی‌ات
+ همیشه روی زندگی‌مان باشد
+ و هیچ زمستانی نتواند
+ گرمای قلب زیبایت را کم کند.
+
+ بودنت از هزار شب روشن زیباتر است.
+ الهی همیشه سالم و خندان باشی.`,
+
+ `زیباترین قسمت شب یلدا
+ نه انار است و نه هندوانه،
+ بلکه دل‌هایی‌ست که کنار هم
+ برای چند لحظه هم که شده آرام می‌گیرند.
+
+ امشب به خاطر داشتن تو شکرگزارم.
+ برایت عمری سرشار از سلامتی،
+ خانه‌ای لبریز از آرامش
+ و قلبی دور از هر اندوهی آرزو می‌کنم.
+
+ خدا تو را برایمان نگه دارد.`,
+
+ `اگر گرم‌ترین جای دنیا را از من بپرسند،
+ نشانی قلب کسانی را می‌دهم
+ که بی‌هیچ چشم‌داشتی دوستمان دارند.
+
+ تو یکی از بزرگ‌ترین نعمت‌های زندگی منی.
+
+ الهی سفره‌ی دلت همیشه پر از شادی،
+ خانه‌ات پر از برکت
+ و تمام شب‌های زندگی‌ات
+ به روشنایی صبح امید باشد.`
+ ],
+
+ special:[
+ `امشب که جهان برای چند لحظه
+ بیشتر در تاریکی می‌ماند،
+ می‌خواهم چیزی را به یادت بیاورم:
+
+ حتی طولانی‌ترین شب دنیا هم
+ نمی‌تواند جلوی طلوع خورشید را بگیرد.
+
+ پس اگر این روزها چیزی دلت را خسته کرده،
+ اگر آرزویی هنوز به مقصد نرسیده،
+ اگر لبخندی جایی میان راه جا مانده،
+ به فردا امیدوار باش.
+
+ شاید درست پشت همین شب بلند،
+ زیباترین صبح زندگی‌ات منتظر تو باشد.`,
+
+ `برای تو، هزار آرزوی کوچک دارم؛
+ از آن آرزوهایی که شاید ساده به نظر برسند،
+ اما زندگی را زیبا می‌کنند.
+
+ یک خواب آرام،
+ یک خبر خوب غیرمنتظره،
+ یک آغوش امن،
+ یک لبخند واقعی
+ و دلی که دیگر نگران فردا نباشد.
+
+ کاش امشب، یلدا تمام غصه‌هایت را
+ با خودش ببرد و جایش
+ یک دنیا آرامش برایت جا بگذارد.`,
+
+ `نمی‌دانم امسال چقدر خندیدی،
+ چند بار دلت گرفت
+ یا چند بار بی‌صدا خودت را جمع کردی
+ و دوباره ادامه دادی...
+
+ اما می‌دانم که شایسته‌ی روزهای قشنگی.
+
+ امشب از ته قلبم آرزو می‌کنم
+ زندگی تمام مهربانی‌هایی را
+ که بی‌منت به دیگران بخشیده‌ای،
+ هزار برابر زیباتر به خودت برگرداند.`,
+
+ `امشب یک دقیقه بیشتر فرصت داریم
+ تا به آدم‌هایی فکر کنیم
+ که حضورشان دنیا را جای بهتری کرده است.
+
+ و من در این یک دقیقه
+ به تو فکر کردم.
+
+ امیدوارم در تمام فصل‌های پیش رو،
+ چیزی برای امید داشتن،
+ کسی برای دوست داشتن
+ و هزار دلیل برای خوشحال بودن داشته باشی.`,
+
+ `کاش می‌شد امشب
+ تمام آرزوهای قشنگت را جمع کنم،
+ در میان دانه‌های سرخ انار بگذارم
+ و به دست زمستان بسپارم
+ تا یکی‌یکی برایت به حقیقت تبدیلشان کند.
+
+ کاش از فردا، سهم تو از دنیا
+ آرامشی باشد که مدت‌ها منتظرش بوده‌ای
+ و لبخندی که دیگر بهانه نخواهد.`
+
+ ]
+};
+
+const wishes=[
+ "الهی همیشه دلت به گرمای عشق روشن باشد.",
+ "به امید روزهایی زیباتر از تمام آرزوهایت.",
+ "سهم تو از زندگی، قشنگ‌ترین اتفاق‌ها باشد.",
+ "الهی غصه‌هایت به کوتاهی روزهای زمستان باشند.",
+ "به امید هزار یلدای روشن و پر از لبخند.",
+ "کاش امشب آغاز یک دنیا خبر خوب برای تو باشد.",
+ "برای قلب مهربانت، آرامشی به وسعت آسمان.",
+ "زمستانت گرم، روزگارت شیرین و قلبت آرام."
+];
+
+function randomNumber(){
+ return Math.floor(Math.random()*100000000);
+}
+
+function visitorSeed(){
+ try{
+  let value=localStorage.getItem("yaldaneh-seed");
+  if(value===null){
+   value=String(randomNumber());
+   localStorage.setItem("yaldaneh-seed",value);
+  }
+  return Number(value)||0;
+ }catch(e){
+  return randomNumber();
+ }
+}
+
+function renderLetter(){
+
+ const params=new URLSearchParams(location.hash.slice(1));
+
+ const name=(params.get("name")||"").slice(0,40);
+ const sender=(params.get("from")||"").slice(0,40);
+ const custom=(params.get("text")||"").slice(0,800);
+
+ let type=params.get("type");
+
+ if(!Object.hasOwn(messages,type)){
+  type="special";
+ }
+
+ let seed=params.has("id")?
+ Number(params.get("id")):visitorSeed();
+
+ if(!Number.isSafeInteger(seed)||seed<0){
+  seed=0;
+ }
+
+ const list=messages[type];
+ const selected=list[seed%list.length];
+ const wish=wishes[Math.floor(seed/list.length)%wishes.length];
+
+ let title="برای تو، که عزیزی...";
+
+ if(name){
+  if(type==="love")title=name+" عزیزِ دلم...";
+  if(type==="friend")title=name+"، رفیق خوبم...";
+  if(type==="family")title=name+" عزیز و مهربانم...";
+  if(type==="special")title=name+" عزیز...";
+ }
+
+ $("recipient").textContent=title;
+
+ const text=custom.trim()||selected+"\n\n"+wish;
+
+ $("message").replaceChildren();
+
+ text.split(/\n\s*\n/).forEach((part,index)=>{
+  const p=document.createElement("p");
+
+  p.textContent=part
+    .split("\n")
+    .map(line=>line.trim())
+    .join("\n");
+
+  p.style.animationDelay=(index*.36)+"s";
+  $("message").appendChild(p);
+ });
+
+ $("signature").textContent=sender?
+ "با تمام مهر و عشق، از طرف "+sender:
+ "با آرزوی قشنگ‌ترین اتفاق‌ها برای تو";
+
+ document.title=name?
+ "یلدات مبارک "+name+" ❤️":
+ "یلدانه | یک دقیقه بیشتر برای دوستت داشتن";
+}
+
+renderLetter();
+
+window.addEventListener("hashchange",renderLetter);
+
+/* ساخت لینک اختصاصی */
+
+$("make").onclick=()=>{
+ $("modal").showModal();
+};
+
+$("close").onclick=()=>{
+ $("modal").close();
+};
+
+$("modal").addEventListener("click",e=>{
+ if(e.target===$("modal"))$("modal").close();
+});
+
+$("form").addEventListener("submit",e=>{
+
+ e.preventDefault();
+
+ const name=$("name").value.trim();
+
+ if(!name){
+  $("name").focus();
+  return;
+ }
+
+ const params=new URLSearchParams();
+
+ params.set("name",name);
+ params.set("type",$("type").value);
+ params.set("id",randomNumber());
+
+ if($("sender").value.trim()){
+  params.set("from",$("sender").value.trim());
+ }
+
+ if($("custom").value.trim()){
+  params.set("text",$("custom").value.trim());
+ }
+
+ const base=location.href.split("#")[0];
+
+ $("link").value=base+"#"+params.toString();
+
+ $("result").style.display="block";
+
+ $("status").textContent=
+  "لینک اختصاصی "+name+" آماده شد ❤️";
+
+ $("result").scrollIntoView({
+  behavior:"smooth",block:"nearest"
+ });
+});
+
+async function copy(text){
+ try{
+  await navigator.clipboard.writeText(text);
+  return true;
+ }catch(e){
+  return false;
+ }
+}
+
+$("copyLink").onclick=async()=>{
+
+ if(await copy($("link").value)){
+  $("status").textContent="لینک با موفقیت کپی شد ✓";
+ }else{
+  $("link").focus();
+  $("link").select();
+  $("status").textContent="متن لینک را کپی کن.";
+ }
+};
+
+$("preview").onclick=()=>{
+ const url=new URL($("link").value);
+ location.hash=url.hash;
+ renderLetter();
+ $("modal").close();
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+let toastTimer;
+
+function toast(text){
+ $("toast").textContent=text;
+ $("toast").classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{
+  $("toast").classList.remove("show");
+ },2800);
+}
+
+$("share").onclick=async()=>{
+
+ if(location.protocol==="file:"){
+  toast("برای اشتراک‌گذاری ابتدا سایت را آنلاین کن.");
+  return;
+ }
+
+ if(navigator.share){
+  try{
+   await navigator.share({
+    title:document.title,
+    text:"یک نامه‌ی یلدایی مخصوص تو ❤️",
+    url:location.href
+   });
+   return;
+  }catch(e){
+   if(e.name==="AbortError")return;
+  }
+ }
+
+ if(await copy(location.href)){
+  toast("لینک تبریک کپی شد ❤️");
+ }else{
+  prompt("لینک تبریک:",location.href);
+ }
+};
+
+/* نور متحرک شیشه‌های Liquid Glass */
+
+document.querySelectorAll(".glass").forEach(el=>{
+ el.addEventListener("pointermove",e=>{
+  const rect=el.getBoundingClientRect();
+  el.style.setProperty("--mx",e.clientX-rect.left+"px");
+  el.style.setProperty("--my",e.clientY-rect.top+"px");
+ });
+});
+
+/* آسمان شب */
+
+const canvas=$("sky");
+const ctx=canvas.getContext("2d");
+
+let W,H,stars,dust;
+
+function resize(){
+
+ W=innerWidth;
+ H=innerHeight;
+
+ const dpr=Math.min(devicePixelRatio||1,2);
+
+ canvas.width=W*dpr;
+ canvas.height=H*dpr;
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+
+ stars=Array.from({length:130},()=>({
+  x:Math.random()*W,
+  y:Math.random()*H,
+  r:Math.random()*1.3+.3,
+  phase:Math.random()*6.28,
+  speed:Math.random()*1.1+.3
+ }));
+
+ dust=Array.from({length:25},()=>({
+  x:Math.random()*W,
+  y:Math.random()*H,
+  speed:Math.random()*.35+.08,
+  r:Math.random()*2+.8,
+  phase:Math.random()*6.28
+ }));
+}
+
+resize();
+
+addEventListener("resize",resize);
+
+const reduced=matchMedia(
+ "(prefers-reduced-motion: reduce)"
+).matches;
+
+function sky(t){
+
+ t/=1000;
+
+ ctx.clearRect(0,0,W,H);
+
+ stars.forEach(s=>{
+
+  ctx.globalAlpha=.42+
+    .35*Math.sin(t*s.speed+s.phase);
+
+  ctx.fillStyle="#fff2d8";
+
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+
+  if(s.r>1.35){
+   ctx.fillRect(s.x-3,s.y-.3,6,.6);
+   ctx.fillRect(s.x-.3,s.y-3,.6,6);
+  }
+
+ });
+
+ dust.forEach(d=>{
+
+  if(!reduced)d.y-=d.speed;
+
+  if(d.y<-10){
+   d.y=H+10;
+   d.x=Math.random()*W;
+  }
+
+  const x=d.x+Math.sin(t*.6+d.phase)*14;
+
+  ctx.globalAlpha=.35;
+  ctx.fillStyle="#ffd590";
+  ctx.shadowColor="#ffb45d";
+  ctx.shadowBlur=10;
+
+  ctx.beginPath();
+  ctx.arc(x,d.y,d.r,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.shadowBlur=0;
+
+ });
+
+ ctx.globalAlpha=1;
+
+ if(!reduced)requestAnimationFrame(sky);
+}
+
+requestAnimationFrame(sky);
+
+if(reduced){
+ addEventListener("resize",()=>sky(0));
+}
+
+/* موسیقی رویایی بدون نیاز به فایل صوتی */
+
+let audio=null;
+let playing=false;
+let musicTimer;
+let noteIndex=0;
+let master=null;
+
+const melody=[
+ 293.66,349.23,440,523.25,
+ 440,392,349.23,329.63,
+ 261.63,329.63,392,493.88,
+ 440,392,329.63,293.66,
+ 220,293.66,349.23,440,
+ 523.25,440,349.23,293.66,
+ 233.08,293.66,349.23,392,
+ 349.23,329.63,293.66,220
+];
+
+function note(freq,duration,volume){
+
+ if(!playing)return;
+
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ const now=audio.currentTime;
+
+ osc.type="sine";
+ osc.frequency.value=freq;
+
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.exponentialRampToValueAtTime(volume,now+.09);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+
+ osc.connect(gain);
+ gain.connect(master);
+
+ osc.start(now);
+ osc.stop(now+duration+.1);
+}
+
+function playNote(){
+ if(!playing)return;
+
+ const f=melody[noteIndex%melody.length];
+
+ note(f,2.8,.055);
+ note(f*2,1.8,.012);
+
+ if(noteIndex%4===0){
+  note(f/2,4,.035);
+ }
+
+ noteIndex++;
+}
+
+$("music").onclick=async()=>{
+
+ try{
+  if(!audio){
+   audio=new(window.AudioContext||window.webkitAudioContext)();
+   master=audio.createGain();
+   master.connect(audio.destination);
+  }
+
+  await audio.resume();
+
+  playing=!playing;
+
+  $("music").classList.toggle("playing",playing);
+
+  $("musicText").textContent=playing?
+   "قطع موسیقی":"موسیقی";
+
+  const now=audio.currentTime;
+  master.gain.cancelScheduledValues(now);
+
+  if(playing){
+
+   master.gain.setTargetAtTime(.8,now,.08);
+
+   playNote();
+   musicTimer=setInterval(playNote,650);
+
+  }else{
+
+   clearInterval(musicTimer);
+   master.gain.setTargetAtTime(0,now,.08);
+
+  }
+
+ }catch(e){
+  toast("مرورگرت از پخش این موسیقی پشتیبانی نمی‌کند.");
+ }
+};
+</script>
+
+</body>
+</html>
